@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=4">
-<script src="../assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=6">
+<script src="../assets/app.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -69,17 +69,16 @@
 <header class="site" id="siteHeader">
   <div class="wrap bar">
     <a class="brand" href="../index.html" aria-label="SkillBridge, inicio"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>Skill<em>Bridge</em></b></span></a>
-    <nav class="main" id="navMain" aria-label="Navegación principal"><a href="../index.html#como-funciona">Cómo funciona</a><a href="../index.html#retos">Retos</a><a href="../index.html#precios">Precios</a><a href="../index.html#confianza">Confianza</a><a href="../index.html#faq">Preguntas</a></nav>
-    <div class="cta-pair"><a class="btn btn-ghost btn-sm cta" href="../candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-sm cta" href="../empresas/index.html">Soy empresa</a></div>
+    <nav class="main" id="navMain" aria-label="Navegación principal"><a href="../empresas/index.html#como">Cómo funciona</a><a href="../empresas/index.html#panel">El panel</a><a href="../empresas/planes.html">Precios</a><a href="../empresas/index.html#confianza">Confianza</a></nav>
+    <div class="cta-pair" data-area="empresa"><a class="btn btn-ghost btn-sm cta" href="../acceso.html?r=empresa">Iniciar sesión</a><a class="btn btn-primary btn-sm cta" href="../empresas/registro.html">Activar prueba gratuita</a></div>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="wrap">
-    <a class="ml" href="../index.html#como-funciona">Cómo funciona<small>El recorrido y los retos</small></a><a class="ml" href="../index.html#retos">Retos<small>Qué se evalúa y cómo</small></a><a class="ml" href="../index.html#precios">Precios<small>Gratis y 180 €/mes</small></a><a class="ml" href="../index.html#confianza">Confianza<small>IA, RGPD y revisión humana</small></a><a class="ml" href="../index.html#faq">Preguntas<small>Las dudas más frecuentes</small></a>
-    <div class="mcta">
-      <a class="btn btn-ghost btn-block" href="../candidatos/index.html">Soy candidato</a>
-      <a class="btn btn-primary btn-block" href="../empresas/index.html">Soy empresa</a>
+    <a class="ml" href="../empresas/index.html#como">Cómo funciona<small>Del reto a la entrevista</small></a><a class="ml" href="../empresas/index.html#panel">El panel<small>Lo que verás dentro</small></a><a class="ml" href="../empresas/planes.html">Precios<small>180 €/mes y prueba</small></a><a class="ml" href="../empresas/index.html#confianza">Confianza<small>IA, RGPD y revisión</small></a>
+    <div class="mcta" data-area="empresa">
+      <a class="btn btn-ghost btn-block cta" href="../acceso.html?r=empresa">Iniciar sesión</a><a class="btn btn-primary btn-block cta" href="../empresas/registro.html">Activar prueba gratuita</a>
     </div>
   </div>
 </div>
@@ -158,16 +157,27 @@
 </div></div></main>
 <script>
 (function () {
+  var hecho = false;
   function go() {
 (function () {
   var f = document.getElementById("bizForm");
-  var demo = SB.qs("via") === "demo";
-  if (demo) {
-    document.getElementById("rTtl").textContent = "Solicita tu demostraci\u00f3n";
-    document.getElementById("rSub").textContent =
-      "Veinte minutos de videollamada: te ense\u00f1amos el panel con datos reales, filtramos juntos una de tus vacantes y te dejamos el piloto de dos meses activado.";
+  var via = SB.qs("via") || "";
+  var VIAS = {
+    demo: ["Solicita tu demostraci\u00f3n",
+           "Veinte minutos de videollamada: te ense\u00f1amos el panel con datos reales, filtramos juntos una de tus vacantes y te dejamos el piloto de dos meses activado.",
+           "Pedir la demostraci\u00f3n"],
+    comision: ["Hablemos de la comisi\u00f3n por \u00e9xito",
+               "Sin suscripci\u00f3n: d\u00e9janos los datos de la empresa y del puesto y te enviamos una propuesta con el importe por contrataci\u00f3n cerrada.",
+               "Pedir la propuesta"],
+    caso: ["Propón un Sponsored Business Case",
+           "Cu\u00e9ntanos el caso real que quieres convertir en reto: lo dise\u00f1amos con tu equipo y tu marca aparece ante quien ya ha demostrado la competencia.",
+           "Proponer el caso"]
+  };
+  if (VIAS[via]) {
+    document.getElementById("rTtl").textContent = VIAS[via][0];
+    document.getElementById("rSub").textContent = VIAS[via][1];
     document.getElementById("rBtn").innerHTML =
-      'Pedir la demostraci\u00f3n <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg>';
+      VIAS[via][2] + ' <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg>';
   }
   function bad(id, cond) {
     var fl = document.getElementById(id).closest(".field");
@@ -188,14 +198,24 @@
       empresa: f.emp.value.trim(), ref: f.ref.value.trim(), cargo: f.car.value.trim(),
       email: f.mail.value.trim(), sector: f.sec.value, dim: f.dim.value,
       vacantes: parseInt(f.vac.value, 10), tel: f.tel.value.trim(),
-      via: demo ? "demo" : "prueba", plan: null, creado: Date.now()
+      via: VIAS[via] ? via : "prueba", plan: null, creado: Date.now()
     };
     SB.save();
     window.location.href = "planes.html";
   });
 })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  function arranca() {
+    if (hecho) return;
+    if (!window.SB) {
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", arranca, { once: true });
+      else window.addEventListener("load", arranca, { once: true });
+      return;
+    }
+    hecho = true; go();
+  }
+  arranca();
 })();
 </script>
 

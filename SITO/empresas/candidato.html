@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=4">
-<script src="../assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=6">
+<script src="../assets/app.js?v=6" defer></script>
 </head>
 <body class="app biz">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -92,6 +92,7 @@
 </div>
 <script>
 (function () {
+  var hecho = false;
   function go() {
 (function () {
   var e = SB.guard("empresa", "registro.html");
@@ -111,7 +112,7 @@
       '<div class="w">' +
         '<div class="phead">' +
           '<span class="avatar xl">' + SB.esc(SB.ini(c.n)) + "</span>" +
-          '<div class="meta"><h1>' + SB.esc(c.n) + "</h1>" +
+          '<div class="meta"><h2>' + SB.esc(c.n) + "</h2>" +
           '<p class="role">' + SB.esc(c.rol) + " \u00b7 " + SB.esc(c.ciudad) + "</p>" +
           '<div class="tags">' + c.ins.map(function (i) {
             var r = SB.reto(i.r);
@@ -140,11 +141,14 @@
             "</tbody></table></div></div>" +
 
           '<div class="w"><div class="wh"><h3>Nivel por competencia</h3>' +
-            "<p>Puntuaci\u00f3n de 0 a 100 en cada reto del cat\u00e1logo.</p></div>" +
+            "<p>Puntuaci\u00f3n de 0 a 100 en los retos que ha resuelto.</p></div>" +
             '<div class="skill">' + SB.retos.map(function (r) {
-              var v = c.sk[r.id] || 0, ok = c.ins.some(function (i) { return i.r === r.id; });
-              return '<div><div class="sr"><b>' + SB.esc(r.badge) + "</b><span>" + v + "/100" +
-                (ok ? " \u00b7 insignia" : "") + "</span></div>" +
+              /* Sin reto corregido no hay nota: la barra queda vacia en vez de
+                 mostrar una puntuacion que nadie ha demostrado. */
+              var ok = c.ins.some(function (i) { return i.r === r.id; });
+              var v = ok ? (c.sk[r.id] || 0) : 0;
+              return '<div><div class="sr"><b>' + SB.esc(r.badge) + "</b><span>" +
+                (ok ? v + "/100 \u00b7 insignia" : "reto sin completar") + "</span></div>" +
                 '<div class="meter ' + (ok ? "ok" : "") + '" style="margin-top:7px"><i style="width:' + v + '%"></i></div></div>';
             }).join("") + "</div></div>" +
         "</div>" +
@@ -189,7 +193,17 @@
   render();
 })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  function arranca() {
+    if (hecho) return;
+    if (!window.SB) {
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", arranca, { once: true });
+      else window.addEventListener("load", arranca, { once: true });
+      return;
+    }
+    hecho = true; go();
+  }
+  arranca();
 })();
 </script>
 </body>

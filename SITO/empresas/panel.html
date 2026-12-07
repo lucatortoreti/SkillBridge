@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=4">
-<script src="../assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=6">
+<script src="../assets/app.js?v=6" defer></script>
 </head>
 <body class="app biz">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -179,7 +179,7 @@
     </div>
   </div>
   <div class="w mt">
-    <div class="wh"><h3>Distribución de puntuaciones</h3><p>Candidatos del fondo común por competencia e intervalo.</p></div>
+    <div class="wh"><h3>Distribución de puntuaciones</h3><p>Candidatos con insignia verificada, por competencia e intervalo. La insignia se emite a partir de 70.</p></div>
     <div id="dist"></div>
   </div>
 </div>
@@ -216,6 +216,7 @@
 </div>
 <script>
 (function () {
+  var hecho = false;
   function go() {
 (function () {
   var e = SB.guard("empresa", "registro.html");
@@ -380,12 +381,12 @@
         "<div><b>" + r[1] + " \u00b7 " + r[0] + "</b><span>" + r[2] + "</span></div></div>";
     }).join("");
 
-    var tramos = [[90, 100], [80, 89], [70, 79], [0, 69]];
+    var tramos = [[90, 100], [80, 89], [70, 79]];
     document.getElementById("dist").innerHTML = '<div class="tblwrap"><table class="tbl"><thead><tr><th>Competencia</th>' +
-      tramos.map(function (t) { return '<th class="r">' + (t[0] ? t[0] + "\u2013" + t[1] : "menos de 70") + "</th>"; }).join("") +
+      tramos.map(function (t) { return '<th class="r">' + t[0] + "\u2013" + t[1] + "</th>"; }).join("") +
       "</tr></thead><tbody>" + SB.retos.map(function (r) {
         return "<tr><td><b>" + SB.esc(r.badge) + "</b></td>" + tramos.map(function (t) {
-          var n = SB.pool.filter(function (c) { var v = c.sk[r.id] || 0; return v >= (t[0] || 1) && v <= t[1]; }).length;
+          var n = SB.pool.filter(function (c) { var v = c.sk[r.id] || 0; return v >= t[0] && v <= t[1]; }).length;
           return '<td class="r num">' + n + "</td>";
         }).join("") + "</tr>";
       }).join("") + "</tbody></table></div>";
@@ -425,7 +426,17 @@
   render();
 })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  function arranca() {
+    if (hecho) return;
+    if (!window.SB) {
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", arranca, { once: true });
+      else window.addEventListener("load", arranca, { once: true });
+      return;
+    }
+    hecho = true; go();
+  }
+  arranca();
 })();
 </script>
 </body>
