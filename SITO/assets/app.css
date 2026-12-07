@@ -1251,7 +1251,7 @@ body.app.biz .side{background:var(--navy-ink)}
 /* ---------- perfil de candidato (vista empresa) ---------- */
 .phead{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .phead .meta{flex:1;min-width:230px}
-.phead h1{font-family:Archivo;font-weight:800;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em;
+.phead h1,.phead .meta h2{font-family:Archivo;font-weight:800;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em;
   color:var(--heading);line-height:1.1}
 .phead .role{color:var(--text-2);font-size:15.6px;margin-top:6px}
 .phead .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}

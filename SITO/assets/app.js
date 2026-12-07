@@ -224,6 +224,25 @@
       ]
     }
   ];
+  /* Las preguntas se escriben con la respuesta correcta primero, para leerla
+     junto a su explicación. Aquí se rotan las opciones con un desplazamiento
+     fijo por pregunta: la correcta deja de ser siempre la primera y el reto se
+     corrige igual, porque todo se calcula con q.a. */
+  (function rota() {
+    var off = [2, 0, 3, 1], i, j, k, p, n, o, out;
+    for (i = 0; i < SB.retos.length; i++) {
+      var qs = SB.retos[i].q;
+      for (j = 0; j < qs.length; j++) {
+        k = off[(i + j) % off.length];
+        if (!k) continue;
+        o = qs[j].o; n = o.length; out = [];
+        for (p = 0; p < n; p++) out[(p + k) % n] = o[p];
+        qs[j].o = out;
+        qs[j].a = (qs[j].a + k) % n;
+      }
+    }
+  })();
+
   SB.reto = function (id) {
     for (var i = 0; i < SB.retos.length; i++) if (SB.retos[i].id === id) return SB.retos[i];
     return null;
@@ -231,57 +250,53 @@
 
   /* ------------------------------------------- candidatos de demostración */
   /* Perfiles inventados para la demo. No corresponden a personas reales. */
-  function C(id, n, rol, ciudad, form, idiomas, disp, sk, ins) {
+  function C(id, n, rol, ciudad, form, idiomas, disp, ins) {
+    /* La puntuación por competencia se deriva de los retos resueltos: en la
+       plataforma no existe nota sin reto corregido, así que los filtros y las
+       barras del perfil solo manejan resultados verificados. */
+    var sk = {}, i, r;
+    for (i = 0; i < ins.length; i++) {
+      r = ins[i].r;
+      if (!(r in sk) || ins[i].s > sk[r]) sk[r] = ins[i].s;
+    }
     return { id: id, n: n, rol: rol, ciudad: ciudad, form: form, idiomas: idiomas, disp: disp, sk: sk, ins: ins };
   }
   SB.pool = [
     C("c01", "Lina Hoffmann", "Analista de datos júnior", "Berlín", "Grado en Estadística · HU Berlin",
       "Alemán (nativo), inglés (C1)", "Inmediata",
-      { excel: 94, sql: 88, copy: 41, atencion: 62 },
       [{ r: "excel", lvl: 3, s: 94, f: "2026-11-18" }, { r: "sql", lvl: 2, s: 88, f: "2026-11-24" }]),
     C("c02", "Mateo Ferraro", "Marketing de contenidos", "Berlín", "Grado en Publicidad · Università di Bologna",
       "Italiano (nativo), inglés (C1), alemán (B1)", "En 1 mes",
-      { excel: 58, sql: 22, copy: 91, atencion: 77 },
       [{ r: "copy", lvl: 2, s: 91, f: "2026-11-21" }]),
     C("c03", "Amara Okafor", "Customer success júnior", "Hamburgo", "Grado en Lenguas Modernas · Lagos",
       "Inglés (nativo), alemán (B2)", "Inmediata",
-      { excel: 64, sql: 31, copy: 73, atencion: 95 },
       [{ r: "atencion", lvl: 2, s: 95, f: "2026-11-12" }, { r: "copy", lvl: 1, s: 73, f: "2026-11-15" }]),
     C("c04", "Jonas Weber", "Becario de operaciones", "Leipzig", "FH Leipzig · Administración de empresas",
       "Alemán (nativo), inglés (B2)", "En 3 meses",
-      { excel: 81, sql: 55, copy: 38, atencion: 70 },
       [{ r: "excel", lvl: 2, s: 81, f: "2026-10-30" }]),
     C("c05", "Priya Raman", "Desarrolladora de datos", "Berlín", "Máster en Informática · TU Berlin",
       "Inglés (C2), alemán (A2)", "Inmediata",
-      { excel: 72, sql: 97, copy: 29, atencion: 48 },
       [{ r: "sql", lvl: 3, s: 97, f: "2026-11-26" }]),
     C("c06", "Sofía Delgado", "Community manager", "Múnich", "Grado en Marketing · Universidad de Sevilla",
       "Español (nativo), inglés (C1), alemán (B1)", "En 1 mes",
-      { excel: 49, sql: 18, copy: 86, atencion: 80 },
       [{ r: "copy", lvl: 2, s: 86, f: "2026-11-19" }, { r: "atencion", lvl: 1, s: 80, f: "2026-11-20" }]),
     C("c07", "Tobias Lang", "Controller júnior", "Stuttgart", "Grado en Economía · Uni Stuttgart",
       "Alemán (nativo), inglés (B2)", "Inmediata",
-      { excel: 89, sql: 66, copy: 25, atencion: 54 },
       [{ r: "excel", lvl: 2, s: 89, f: "2026-11-05" }]),
     C("c08", "Yuki Tanaka", "Analista de negocio", "Berlín", "Máster en Business Analytics · Tokio",
       "Japonés (nativo), inglés (C1), alemán (A2)", "En 1 mes",
-      { excel: 85, sql: 79, copy: 44, atencion: 61 },
       [{ r: "excel", lvl: 2, s: 85, f: "2026-11-09" }, { r: "sql", lvl: 2, s: 79, f: "2026-11-23" }]),
     C("c09", "Nora Bachmann", "Soporte de producto", "Colonia", "FH Köln · Comunicación",
       "Alemán (nativo), inglés (C1)", "Inmediata",
-      { excel: 57, sql: 26, copy: 69, atencion: 88 },
       [{ r: "atencion", lvl: 2, s: 88, f: "2026-11-14" }]),
     C("c10", "Elias Mbeki", "Analista júnior", "Berlín", "Grado en Ingeniería Industrial · Ciudad del Cabo",
       "Inglés (nativo), alemán (B1)", "En 2 meses",
-      { excel: 76, sql: 84, copy: 33, atencion: 58 },
       [{ r: "sql", lvl: 2, s: 84, f: "2026-11-27" }]),
     C("c11", "Clara Vogt", "Redactora júnior", "Berlín", "Grado en Periodismo · FU Berlin",
       "Alemán (nativo), inglés (C1), francés (B2)", "Inmediata",
-      { excel: 44, sql: 15, copy: 93, atencion: 75 },
       [{ r: "copy", lvl: 3, s: 93, f: "2026-11-25" }]),
     C("c12", "Andrés Pérez", "Atención al cliente", "Berlín", "Ciclo superior · Comercio internacional",
       "Español (nativo), inglés (B2), alemán (B1)", "Inmediata",
-      { excel: 61, sql: 20, copy: 64, atencion: 82 },
       [{ r: "atencion", lvl: 2, s: 82, f: "2026-11-02" }])
   ];
   SB.cand = function (id) {
@@ -372,8 +387,36 @@
   };
 
   /* ---------------------------------------------- comportamiento compartido */
+  /* Acceso al panel desde el sitio público y desde cada área: si en este
+     navegador ya hay una cuenta de demostración, los botones de la cabecera
+     llevan a su panel en vez de repetir el alta. */
+  function ctasPanel() {
+    var cand = SB.state.candidato, emp = SB.state.empresa;
+    if (!cand && !emp) return;
+    var b = d.documentElement.getAttribute("data-base") || "";
+    [].slice.call(d.querySelectorAll("[data-area]")).forEach(function (box) {
+      var area = box.getAttribute("data-area");
+      var cls = box.className.indexOf("mcta") >= 0 ? " btn-block" : " btn-sm";
+      function btn(kind, href, txt) {
+        return '<a class="btn btn-' + kind + cls + ' cta" href="' + b + href + '">' + txt + "</a>";
+      }
+      if (area === "candidato") {
+        if (cand) box.innerHTML = btn("primary", "candidatos/panel.html", "Ir a mi panel");
+      } else if (area === "empresa") {
+        if (emp) box.innerHTML = btn("primary", "empresas/panel.html", "Ir al panel");
+      } else {
+        box.innerHTML =
+          (cand ? btn("ghost", "candidatos/panel.html", "Mi panel")
+                : btn("ghost", "candidatos/index.html", "Soy candidato")) +
+          (emp ? btn("primary", "empresas/panel.html", "Panel de empresa")
+               : btn("primary", "empresas/index.html", "Soy empresa"));
+      }
+    });
+  }
+
   function shared() {
     d.documentElement.classList.remove("no-js");
+    ctasPanel();
 
     /* revelado al hacer scroll */
     var rv = [].slice.call(d.querySelectorAll(".rv"));
