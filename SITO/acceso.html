@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=4">
-<script src="assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/app.css?v=6">
+<script src="assets/app.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -70,16 +70,15 @@
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="SkillBridge, inicio"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>Skill<em>Bridge</em></b></span></a>
     <nav class="main" id="navMain" aria-label="Navegación principal"><a href="index.html#como-funciona">Cómo funciona</a><a href="index.html#retos">Retos</a><a href="index.html#precios">Precios</a><a href="index.html#confianza">Confianza</a><a href="index.html#faq">Preguntas</a></nav>
-    <div class="cta-pair"><a class="btn btn-ghost btn-sm cta" href="candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-sm cta" href="empresas/index.html">Soy empresa</a></div>
+    <div class="cta-pair" data-area="publico"><a class="btn btn-ghost btn-sm cta" href="candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-sm cta" href="empresas/index.html">Soy empresa</a></div>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="wrap">
     <a class="ml" href="index.html#como-funciona">Cómo funciona<small>El recorrido y los retos</small></a><a class="ml" href="index.html#retos">Retos<small>Qué se evalúa y cómo</small></a><a class="ml" href="index.html#precios">Precios<small>Gratis y 180 €/mes</small></a><a class="ml" href="index.html#confianza">Confianza<small>IA, RGPD y revisión humana</small></a><a class="ml" href="index.html#faq">Preguntas<small>Las dudas más frecuentes</small></a>
-    <div class="mcta">
-      <a class="btn btn-ghost btn-block" href="candidatos/index.html">Soy candidato</a>
-      <a class="btn btn-primary btn-block" href="empresas/index.html">Soy empresa</a>
+    <div class="mcta" data-area="publico">
+      <a class="btn btn-ghost btn-block cta" href="candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-block cta" href="empresas/index.html">Soy empresa</a>
     </div>
   </div>
 </div>
@@ -123,6 +122,7 @@
 </div></div></main>
 <script>
 (function () {
+  var hecho = false;
   function go() {
 (function () {
   var rol = SB.qs("r") === "empresa" ? "empresa" : "candidato";
@@ -137,6 +137,9 @@
     document.getElementById("logAlt").innerHTML =
       "\u00bfTodav\u00eda no tienes cuenta de demostraci\u00f3n? <a href=\"" + reg + "\">Crearla ahora</a>";
     var u = rol === "empresa" ? SB.state.empresa : SB.state.candidato;
+    var le = document.getElementById("le");
+    le.value = u && u.email ? u.email : "";
+    le.closest(".field").classList.remove("bad");
     msg.innerHTML = u
       ? '<div class="nocard" style="margin-top:20px"><svg aria-hidden="true"><use href="#i-check"/></svg>' +
         "<span>Hay una cuenta de " + (rol === "empresa" ? "empresa" : "candidato") + " guardada en este navegador: <b>" +
@@ -154,12 +157,16 @@
 
   document.getElementById("logForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var em = document.getElementById("le").value.trim();
-    var fl = document.getElementById("le").closest(".field");
+    var el = document.getElementById("le");
+    var em = el.value.trim();
+    var fl = el.closest(".field");
+    var u = rol === "empresa" ? SB.state.empresa : SB.state.candidato;
+    /* Si ya hay cuenta en este navegador basta pulsar el botón: el correo
+       guardado vale. Solo se comprueba el formato de lo que se escriba. */
+    if (!em && u && u.email) em = u.email;
     var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
     fl.classList.toggle("bad", !ok);
-    if (!ok) { document.getElementById("le").focus(); return; }
-    var u = rol === "empresa" ? SB.state.empresa : SB.state.candidato;
+    if (!ok) { el.focus(); return; }
     if (!u) {
       SB.toast("No hay ninguna cuenta de ese tipo en este navegador.", "info");
       window.location.href = rol === "empresa" ? "empresas/registro.html" : "candidatos/registro.html";
@@ -177,7 +184,17 @@
   paint();
 })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  function arranca() {
+    if (hecho) return;
+    if (!window.SB) {
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", arranca, { once: true });
+      else window.addEventListener("load", arranca, { once: true });
+      return;
+    }
+    hecho = true; go();
+  }
+  arranca();
 })();
 </script>
 

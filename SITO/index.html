@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -90,8 +90,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=4">
-<script src="assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/app.css?v=6">
+<script src="assets/app.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -127,16 +127,15 @@
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="SkillBridge, inicio"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>Skill<em>Bridge</em></b></span></a>
     <nav class="main" id="navMain" aria-label="Navegación principal"><a href="index.html#como-funciona">Cómo funciona</a><a href="index.html#retos">Retos</a><a href="index.html#precios">Precios</a><a href="index.html#confianza">Confianza</a><a href="index.html#faq">Preguntas</a></nav>
-    <div class="cta-pair"><a class="btn btn-ghost btn-sm cta" href="candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-sm cta" href="empresas/index.html">Soy empresa</a></div>
+    <div class="cta-pair" data-area="publico"><a class="btn btn-ghost btn-sm cta" href="candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-sm cta" href="empresas/index.html">Soy empresa</a></div>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="wrap">
     <a class="ml" href="index.html#como-funciona">Cómo funciona<small>El recorrido y los retos</small></a><a class="ml" href="index.html#retos">Retos<small>Qué se evalúa y cómo</small></a><a class="ml" href="index.html#precios">Precios<small>Gratis y 180 €/mes</small></a><a class="ml" href="index.html#confianza">Confianza<small>IA, RGPD y revisión humana</small></a><a class="ml" href="index.html#faq">Preguntas<small>Las dudas más frecuentes</small></a>
-    <div class="mcta">
-      <a class="btn btn-ghost btn-block" href="candidatos/index.html">Soy candidato</a>
-      <a class="btn btn-primary btn-block" href="empresas/index.html">Soy empresa</a>
+    <div class="mcta" data-area="publico">
+      <a class="btn btn-ghost btn-block cta" href="candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-block cta" href="empresas/index.html">Soy empresa</a>
     </div>
   </div>
 </div>
@@ -230,7 +229,7 @@
 <section class="sec sec-light" id="como-funciona">
   <div class="wrap">
     <div class="sec-head center rv">
-      <span class="kicker">El problema y la solución</span>
+      <span class="kicker">Por qué existe SkillBridge</span>
       <h2 class="h2">El CV dejó de decir quién sabe hacer el trabajo</h2>
       <p class="lede">Los filtros automáticos descartan al talento júnior antes de que lo lea una persona. Y desde que la mitad de las candidaturas las escribe una IA, el currículum tampoco le sirve ya al reclutador. SkillBridge cambia la prueba.</p>
     </div>
@@ -310,7 +309,7 @@
     <div class="sec-head rv">
       <span class="kicker">Catálogo de retos</span>
       <h2 class="h2">Mira cómo es un reto por dentro</h2>
-      <p class="lede">Cada reto publica su enunciado, su duración y los criterios con los que se corrige. Los cuatro primeros salen de la investigación de palabras clave: en Alemania se busca «excel test» y «sql test», no la jerga del sector.</p>
+      <p class="lede">Cada reto publica su enunciado, su duración y los criterios con los que se corrige. Cuatro retos abiertos ahora mismo, los que más piden las empresas junior en Alemania. Se resuelven en el navegador y se corrigen al terminar.</p>
     </div>
 
     <div class="app rv">
@@ -417,9 +416,9 @@
 <section class="sec sec-light" id="precios">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">Modelo de negocio</span>
+      <span class="kicker">Precios</span>
       <h2 class="h2">Gratis para el talento. Inteligente para las empresas.</h2>
-      <p class="lede">Subvencionamos al lado más sensible al precio para cobrar al corporativo. Así el dinero nunca influye en la evaluación, que es la base de la propuesta de valor.</p>
+      <p class="lede">El candidato no paga nunca por los retos ni por las insignias: paga la empresa que busca talento ya evaluado. Así el dinero no influye en la corrección.</p>
     </div>
 
     <div class="price-banner rv">
@@ -518,7 +517,7 @@
     <div class="sec-head center rv">
       <span class="kicker">Preguntas frecuentes</span>
       <h2 class="h2">Lo que más nos preguntáis</h2>
-      <p class="lede">Respuestas que empiezan por la conclusión, en dos o tres frases. Marcadas con datos estructurados <span class="mono">FAQPage</span> para que las entiendan también los asistentes de voz y la IA.</p>
+      <p class="lede">Respuestas que empiezan por la conclusión, en dos o tres frases. Si te falta alguna, escríbenos y la añadimos.</p>
     </div>
     <div class="faq rv">
       <details open>
