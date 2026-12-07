@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=4">
-<script src="../assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=6">
+<script src="../assets/app.js?v=6" defer></script>
 </head>
 <body class="app quizpage">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -86,6 +86,7 @@
 </main>
 <script>
 (function () {
+  var hecho = false;
   function go() {
 (function () {
   var p = new URLSearchParams(location.search);
@@ -211,7 +212,8 @@
           var good = resp[i] === q.a;
           return '<div class="ri ' + (good ? "y" : "n") + '">' + SB.ico(good ? "check" : "x") +
             "<div><b>Pregunta " + (i + 1) + ": " + (good ? "correcta" : "incorrecta") + "</b><br>" +
-            (good ? "" : "Respuesta correcta: \u00ab" + SB.esc(q.o[q.a]) + "\u00bb. ") +
+            (good ? "" : "Respuesta correcta: " + (q.o[q.a].charAt(0) === "\u00ab" ? SB.esc(q.o[q.a]) + " "
+                                      : "\u00ab" + SB.esc(q.o[q.a]) + "\u00bb. ")) +
             SB.esc(q.fb) + "</div></div>";
         }).join("") + "</div>" +
         '<div class="rubric" style="margin-top:22px"><div class="ri">' + SB.ico("scale") +
@@ -239,7 +241,17 @@
   start();
 })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  function arranca() {
+    if (hecho) return;
+    if (!window.SB) {
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", arranca, { once: true });
+      else window.addEventListener("load", arranca, { once: true });
+      return;
+    }
+    hecho = true; go();
+  }
+  arranca();
 })();
 </script>
 </body>

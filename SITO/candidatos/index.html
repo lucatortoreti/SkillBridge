@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class="no-js" data-base="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=4">
-<script src="../assets/app.js?v=4" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=6">
+<script src="../assets/app.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -69,17 +69,16 @@
 <header class="site" id="siteHeader">
   <div class="wrap bar">
     <a class="brand" href="../index.html" aria-label="SkillBridge, inicio"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>Skill<em>Bridge</em></b></span></a>
-    <nav class="main" id="navMain" aria-label="Navegación principal"><a href="../index.html#como-funciona">Cómo funciona</a><a href="../index.html#retos">Retos</a><a href="../index.html#precios">Precios</a><a href="../index.html#confianza">Confianza</a><a href="../index.html#faq">Preguntas</a></nav>
-    <div class="cta-pair"><a class="btn btn-ghost btn-sm cta" href="../candidatos/index.html">Soy candidato</a><a class="btn btn-primary btn-sm cta" href="../empresas/index.html">Soy empresa</a></div>
+    <nav class="main" id="navMain" aria-label="Navegación principal"><a href="../candidatos/index.html#como">Cómo funciona</a><a href="../candidatos/retos.html">Retos</a><a href="../candidatos/index.html#insignias">Insignias</a><a href="../candidatos/planes.html">Planes</a></nav>
+    <div class="cta-pair" data-area="candidato"><a class="btn btn-ghost btn-sm cta" href="../acceso.html?r=candidato">Iniciar sesión</a><a class="btn btn-primary btn-sm cta" href="../candidatos/registro.html">Crear cuenta gratis</a></div>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="wrap">
-    <a class="ml" href="../index.html#como-funciona">Cómo funciona<small>El recorrido y los retos</small></a><a class="ml" href="../index.html#retos">Retos<small>Qué se evalúa y cómo</small></a><a class="ml" href="../index.html#precios">Precios<small>Gratis y 180 €/mes</small></a><a class="ml" href="../index.html#confianza">Confianza<small>IA, RGPD y revisión humana</small></a><a class="ml" href="../index.html#faq">Preguntas<small>Las dudas más frecuentes</small></a>
-    <div class="mcta">
-      <a class="btn btn-ghost btn-block" href="../candidatos/index.html">Soy candidato</a>
-      <a class="btn btn-primary btn-block" href="../empresas/index.html">Soy empresa</a>
+    <a class="ml" href="../candidatos/index.html#como">Cómo funciona<small>Del reto a la insignia</small></a><a class="ml" href="../candidatos/retos.html">Retos<small>Catálogo y criterios</small></a><a class="ml" href="../candidatos/index.html#insignias">Insignias<small>Lo que ve la empresa</small></a><a class="ml" href="../candidatos/planes.html">Planes<small>Gratis y Career Pack</small></a>
+    <div class="mcta" data-area="candidato">
+      <a class="btn btn-ghost btn-block cta" href="../acceso.html?r=candidato">Iniciar sesión</a><a class="btn btn-primary btn-block cta" href="../candidatos/registro.html">Crear cuenta gratis</a>
     </div>
   </div>
 </div>
@@ -118,7 +117,7 @@
   </div>
 </section>
 
-<section class="sec sec-light">
+<section class="sec sec-light" id="como">
   <div class="wrap">
     <span class="kicker rv">Qué ganas</span>
     <h2 class="h2 rv">Cuatro cosas que un CV no te da</h2>
@@ -143,7 +142,7 @@
   <div class="wrap">
     <span class="kicker rv">Catálogo</span>
     <h2 class="h2 rv">Retos disponibles ahora</h2>
-    <p class="lede rv">Los cuatro primeros salen de la investigación de palabras clave: en Alemania se busca «excel test» y «sql test», no la jerga del sector.</p>
+    <p class="lede rv">Cuatro retos abiertos ahora mismo, los que más piden las empresas junior en Alemania. Cada uno dice su duración y con qué criterios se corrige antes de empezar.</p>
     <div id="retoCards" class="wgrid c2" style="margin-top:clamp(26px,3vw,40px)"></div>
     <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
       <a class="btn btn-primary" href="retos.html">Ver el catálogo completo <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>
@@ -152,7 +151,7 @@
   </div>
 </section>
 
-<section class="sec sec-navy deep">
+<section class="sec sec-navy deep" id="insignias">
   <div class="wrap">
     <div class="psplit">
       <div>
@@ -181,7 +180,7 @@
   </div>
 </section>
 
-<section class="sec sec-light">
+<section class="sec sec-light" id="planes">
   <div class="wrap">
     <span class="kicker rv">Planes</span>
     <h2 class="h2 rv">Gratis de verdad, no gratis con asterisco</h2>
@@ -196,6 +195,7 @@
 </main>
 <script>
 (function () {
+  var hecho = false;
   function go() {
 (function(){
   var box = document.getElementById("retoCards");
@@ -218,7 +218,17 @@
   [].slice.call(box.querySelectorAll(".rv")).forEach(function (e) { e.classList.add("in"); });
 })();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  function arranca() {
+    if (hecho) return;
+    if (!window.SB) {
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", arranca, { once: true });
+      else window.addEventListener("load", arranca, { once: true });
+      return;
+    }
+    hecho = true; go();
+  }
+  arranca();
 })();
 </script>
 
