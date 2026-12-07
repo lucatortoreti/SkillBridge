@@ -19,25 +19,25 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://skillbridge-talent.pages.dev/candidatos/retos.html</loc>
+    <loc>https://skillbridge-talent.pages.dev/candidatos/retos</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skillbridge-talent.pages.dev/candidatos/planes.html</loc>
+    <loc>https://skillbridge-talent.pages.dev/candidatos/planes</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://skillbridge-talent.pages.dev/empresas/planes.html</loc>
+    <loc>https://skillbridge-talent.pages.dev/empresas/planes</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://skillbridge-talent.pages.dev/proyecto.html</loc>
+    <loc>https://skillbridge-talent.pages.dev/proyecto</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
