@@ -13,19 +13,18 @@ Universidad de Sevilla). El sitio integra las prácticas 1, 2, 4, 5 y 6.
 
 | Sección | Contenido | Práctica |
 |---|---|---|
-| Inicio | Propuesta de valor y las dos rutas del candidato | 1 |
-| El límite del modelo tradicional | Barreras de acceso y pérdida de fiabilidad del CV (58 % usa IA) | 1 · 4 |
-| Cómo funciona | Retos de 10 a 20 min, insignias gratuitas y el recorrido en 4 pasos | 1 · 2 |
-| Catálogo de retos | Demostración interactiva: Excel, SQL, copy y atención al cliente | 2 · 6 |
-| Para quién | Buyer personas Ana Ruiz (B2C) y Sabine Krüger (B2B) | 5 |
-| Dirección estratégica | Misión y visión | 1 |
-| Alemania | Mercado de lanzamiento y datos de Digital 2026: Germany | 1 · 4 |
-| Modelo de negocio | Gratis para el candidato, SaaS de 180 €/mes para la empresa | 4 |
+| Inicio | Logotipo a gran tamaño, propuesta de valor y las dos rutas: candidato o empresa | 1 |
+| Cómo funciona | Comparación «selección tradicional / con SkillBridge» y el recorrido en 4 pasos | 1 · 2 · 4 |
+| Catálogo de retos | Demostración interactiva con la interfaz real: Excel, SQL, copy y atención al cliente | 2 · 6 |
+| Candidatos | Buyer persona Ana Ruiz (B2C) y lo que gana el talento | 5 |
+| Empresas | Buyer persona Sabine Krüger (B2B) y lo que gana el Mittelstand | 5 |
+| Precios | Gratis para el candidato, SaaS de 180 €/mes para la empresa y Career Pack opcional | 4 |
+| Mercado alemán | Mercado de lanzamiento y datos de Digital 2026: Germany | 1 · 4 |
 | Canales y comunidad | Idioma, voz y cadencia por red; Unghosted Live y Community Pick | 5 |
 | Confianza | «La IA corrige; una persona decide»: RGPD, AGG y Reglamento de IA | 4 · 6 |
 | Marca | «Rompe-Filtros», logotipo, colores, eslogan y personalidad (Aaker) | 1 · 4 |
-| FAQ | Bloque AEO con datos estructurados `FAQPage` | 6 |
 | Equipo y contacto | Miembros del grupo y canales sociales activos | — |
+| FAQ | Bloque AEO con datos estructurados `FAQPage` | 6 |
 | Referencias | Fuentes en formato APA | — |
 
 ## Identidad
@@ -35,9 +34,13 @@ Universidad de Sevilla). El sitio integra las prácticas 1, 2, 4, 5 y 6.
 | Azul noche | `#0D2342` | Comunicación B2B: estabilidad y rigor |
 | Azul eléctrico | `#2B70E4` | Comunicación B2C: innovación y dinamismo |
 
-Tipografías: **Archivo** (titulares), **IBM Plex Sans** (texto), **IBM Plex Mono** (datos y etiquetas).
+Tipografías: **Archivo** (titulares), **Inter** (texto), **IBM Plex Mono** (datos y etiquetas).
 
 Eslogan: *Skills today, opportunities tomorrow*.
+
+El logotipo está en `assets/`: `logo-skillbridge.png` para fondo claro, `logo-skillbridge-dark.png`
+para fondo oscuro y `mark.svg` con el símbolo vectorizado, que es el que el sitio dibuja en línea
+(cabecera, portada y favicon) para que se vea nítido a cualquier tamaño.
 
 ## Redes sociales
 
@@ -59,6 +62,11 @@ sitio es el entregable académico y está en español, el idioma del resto del p
 HTML y CSS estáticos, sin dependencias ni proceso de compilación. Un solo archivo `index.html`
 más los recursos de `assets/`. Funciona en tema claro y oscuro, es responsive desde 375 px y se
 publica automáticamente en Cloudflare Pages con cada push a `main`.
+
+Cada sección se revela al hacer scroll y las tarjetas y botones tienen micro-animaciones; todo ello
+se desactiva solo si el sistema pide `prefers-reduced-motion`. El catálogo de retos sigue el patrón
+WAI-ARIA de pestañas (se maneja con las flechas, Inicio y Fin), el menú móvil se cierra con Escape y
+todo el texto cumple el contraste AA de la WCAG en los dos temas.
 
 Para verlo en local basta abrir `index.html` en el navegador.
 
