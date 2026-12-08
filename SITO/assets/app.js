@@ -441,7 +441,14 @@
     /* menú móvil comercial */
     var burger = d.getElementById("burger"), mnav = d.getElementById("mnav");
     if (burger && mnav) {
+      var hdr = burger.closest("header");
       var setNav = function (open) {
+        if (open && hdr) {
+          /* la barra pegajosa puede estar mas abajo de 0 si la demobar aun se ve:
+             el panel empieza justo debajo para que no tape el primer enlace */
+          var b = hdr.getBoundingClientRect().bottom;
+          mnav.style.paddingTop = Math.max(92, Math.round(b) + 24) + "px";
+        }
         d.body.classList.toggle("nav-open", open);
         burger.setAttribute("aria-expanded", open ? "true" : "false");
         burger.setAttribute("aria-label", open ? "Cerrar el menú" : "Abrir el menú");
