@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=6">
-<script src="../assets/app.js?v=6" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=9">
+<script src="../assets/app.js?v=9" defer></script>
 </head>
 <body class="app">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -122,7 +122,7 @@
 
   <div class="wgrid s12 mt">
     <div class="w">
-      <div class="wh"><h3>Tu nivel por competencia</h3><p>Solo aparecen los retos que ya has hecho.</p></div>
+      <div class="wh"><h3>Tu nivel por competencia</h3><p>La barra se rellena con la nota de los retos que has superado.</p></div>
       <div id="levelBars"></div>
     </div>
     <div class="w">
@@ -249,7 +249,7 @@
     var ins = SB.state.insignias, done = Object.keys(SB.state.intentos).length;
     document.getElementById("kBadges").textContent = ins.length;
     document.getElementById("kBadgesD").textContent = ins.length
-      ? "verificadas y visibles para las empresas" : "A\u00fan no has superado ning\u00fan reto";
+      ? "conseguidas con 70 puntos o m\u00e1s" : "A\u00fan no has superado ning\u00fan reto";
     document.getElementById("kDone").textContent = done;
     var avg = ins.length ? Math.round(ins.reduce(function (a, b) { return a + b.score; }, 0) / ins.length) : null;
     document.getElementById("kAvg").textContent = avg === null ? "\u2014" : avg;
@@ -342,7 +342,7 @@
       return '<div class="medal' + (b ? "" : " locked") + '">' +
         '<span class="sh">' + SB.ico(b ? "shield" : "lock") + "</span>" +
         "<div><b>" + SB.esc(r.badge) + " \u00b7 Nivel " + r.lvl + "</b><span>" +
-        (b ? b.score + "/100 \u00b7 emitida el " + SB.fecha(b.fecha) + " \u00b7 revisada por una persona"
+        (b ? b.score + "/100 \u00b7 emitida el " + SB.fecha(b.fecha) + " \u00b7 insignia de demostraci\u00f3n"
            : "Resuelve <em>" + SB.esc(r.t) + "</em> para desbloquearla") + "</span></div></div>";
     }).join("");
 

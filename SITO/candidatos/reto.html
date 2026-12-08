@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/app.css?v=6">
-<script src="../assets/app.js?v=6" defer></script>
+<link rel="stylesheet" href="../assets/app.css?v=9">
+<script src="../assets/app.js?v=9" defer></script>
 </head>
 <body class="app quizpage">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -200,7 +200,8 @@
         '<p>' + ok + " de " + r.q.length + " respuestas correctas. " +
         (pass
           ? "Tu insignia <b>" + SB.esc(r.badge) + " \u00b7 nivel " + r.lvl +
-            "</b> ya est\u00e1 emitida y es visible para las empresas que buscan esta competencia."
+            "</b> queda guardada en este navegador. En la plataforma real ser\u00eda visible para las " +
+            "empresas que buscan esta competencia."
           : "La insignia se emite a partir de 70. Puedes repetir el reto cuando quieras: se guarda tu mejor resultado.") +
         "</p>" +
         (pass ? '<div class="medal" style="margin-top:26px;text-align:left">' +
