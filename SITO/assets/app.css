@@ -433,7 +433,10 @@ body.nav-open #mnav{opacity:1;visibility:visible;transform:none}
   text-transform:uppercase;color:var(--accent-ink)}
 
 /* ============ PRODUCT / CATALOGUE UI ============ */
-.app{
+/* la maqueta de producto de las paginas comerciales. :not(body) es necesario:
+   los paneles usan <body class="app"> y el overflow:hidden del recorte
+   bloqueaba el scroll de toda la pagina. */
+.app:not(body){
   border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);background:var(--surface);
   box-shadow:var(--sh-3);
 }
